@@ -1,0 +1,19 @@
+name: unzip-images
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o product-images.zip
+          mv product-images/*.jpg .
+          rmdir product-images
+          rm product-images.zip
+          git config user.name "reload-migracao"
+          git config user.email "migracao@reload.local"
+          git add -A
+          git commit -m "product images"
+          git push
